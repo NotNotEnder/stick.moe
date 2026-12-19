@@ -3,6 +3,8 @@ import path from 'path'
 import fs from 'fs'
 
 export default function handler(req, res) {
+  if (process.env.NODE_ENV !== 'development') return res.status(404).end()
+
   const dbPath = path.join(process.cwd(), 'guestbook.db')
   const debugInfo = {
     cwd: process.cwd(),

@@ -11,13 +11,15 @@ import {
 } from './content'
 import SongOfWeek from './SongOfWeek'
 import { SotwArchiveListContent, SotwArchivePlayerContent } from './SotwArchive'
+import { BlogListContent, BlogPostContent, getPostTitle, registerPostTitle } from './Blog'
 
 const APPS = [
   { id: 'about', title: 'About Me', icon: '/assets/computer.png', Component: AboutContent, initial: { x: 40, y: 40, w: 440, h: 520 } },
   { id: 'sotw', title: 'Song of the Week', icon: '/assets/cd.png', Component: SongOfWeek, initial: { x: 660, y: 60, w: 320, h: 430 } },
-  { id: 'links', title: 'Links', icon: '/assets/directory.png', Component: LinksContent, initial: { x: 520, y: 70, w: 360, h: 280 } },
+  { id: 'links', title: 'Links', icon: '/assets/directory.png', Component: LinksContent, initial: { x: 520, y: 70, w: 360, h: 420 } },
   { id: 'guestbook', title: 'Guestbook', icon: '/assets/notepad.png', Component: GuestbookContent, initial: { x: 500, y: 300, w: 420, h: 440 } },
   { id: 'projects', title: 'Projects', icon: '/assets/appwizard.png', Component: ProjectsContent, initial: { x: 120, y: 140, w: 440, h: 420 } },
+  { id: 'blog', title: 'Blog', icon: '/assets/write.png', Component: null, initial: { x: 300, y: 90, w: 400, h: 420 } },
   { id: 'credits', title: 'Credits', icon: '/assets/painticon.png', Component: CreditsContent, initial: { x: 180, y: 200, w: 420, h: 440 } },
   { id: 'games', title: 'Games', icon: '/assets/game.png', Component: null, initial: { x: 260, y: 120, w: 320, h: 300 } },
 ]
@@ -97,6 +99,7 @@ const STAMPS = [
 
 const GAME_WINDOW_PREFIX = 'game:'
 const ARCHIVE_WINDOW_PREFIX = 'archive:'
+const POST_WINDOW_PREFIX = 'post:'
 const gameById = (gameId) => GAMES.find((g) => g.id === gameId)
 
 // dynamic game/archive windows are addressed as "game:<id>" / "archive:<week>"
@@ -126,6 +129,17 @@ function appById(id) {
       initial: { x: 660, y: 60, w: 320, h: 430 },
       isArchive: true,
       week,
+    }
+  }
+  if (id.startsWith(POST_WINDOW_PREFIX)) {
+    const slug = id.slice(POST_WINDOW_PREFIX.length)
+    return {
+      id,
+      title: getPostTitle(slug),
+      icon: '/assets/write.png',
+      initial: { x: 340, y: 120, w: 460, h: 480 },
+      isPost: true,
+      slug,
     }
   }
   if (id === 'archive-list') {
@@ -203,6 +217,11 @@ export default function Desktop() {
     setMaximized((m) => (m.includes(id) ? m : [...m, id]))
   }, [openApp])
 
+  const openPost = useCallback((slug, title) => {
+    registerPostTitle(slug, title)
+    openApp(`${POST_WINDOW_PREFIX}${slug}`)
+  }, [openApp])
+
   const openArchiveList = useCallback(() => openApp('archive-list'), [openApp])
   const openArchive = useCallback((week) => openApp(`${ARCHIVE_WINDOW_PREFIX}${week}`), [openApp])
 
@@ -245,12 +264,13 @@ export default function Desktop() {
         }}
         onMouseDown={() => setStartOpen(false)}
       >
-        {/* top wall — ring blinkie (Transing the Internet webring) */}
-        <div className={styles.ringBanner}>
-          <a href="https://transring.neocities.org" target="_blank" rel="noopener noreferrer">
-            <img src="https://transring.neocities.org/widget/nb/button.png" alt="Transing the Internet webring" />
-          </a>
-        </div>
+        {/* ring.js checks location.href and replaces its own script tag. */}
+        <iframe
+          className={styles.ringBanner}
+          src="/transring.html"
+          title="Transing the Internet webring"
+          sandbox="allow-scripts allow-top-navigation-by-user-activation"
+        />
 
         {/* left wall — buttons (edit BUTTONS above) */}
         <div className={styles.buttonWall}>
@@ -316,8 +336,11 @@ export default function Desktop() {
             >
               {app.isGame ? <IframeContent src={app.src} title={app.title} />
                 : app.isArchive ? <SotwArchivePlayerContent week={app.week} />
+                : app.isPost ? <BlogPostContent slug={app.slug} />
+                : id === 'blog' ? <BlogListContent onOpenPost={openPost} />
                 : id === 'games' ? <GamesListContent onOpenGame={openGame} />
                 : id === 'archive-list' ? <SotwArchiveListContent onOpenArchive={openArchive} />
+                : id === 'about' ? <Body onOpenLinks={() => openApp('links')} />
                 : id === 'sotw' ? <Body onOpenArchive={openArchiveList} />
                 : <Body />}
             </Window>
