@@ -17,8 +17,9 @@
 /.next/
 /out/
 
-# public
-/public/
+# Local site assets, except for the webring page
+/public/*
+!/public/transring.html
 
 # production
 /build
@@ -26,6 +27,7 @@
 # misc
 .DS_Store
 *.pem
+*.bak
 
 # debug
 npm-debug.log*
@@ -45,8 +47,9 @@ next-env.d.ts
 
 # guestbook
 guestbook.db
+guestbook.db-*
+guestbook.db.old
 
 # git ignore
-.gitignore
 /.crush/
 AGENTS.md

@@ -1,9 +1,12 @@
 // components/desktop/content.js — window contents
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import styles from '../../styles/desktop.module.css'
 import Guestbook from '../Guestbook'
 
-export function AboutContent() {
+const buttonPath = '/assets/stick-moe.gif'
+const buttonHTML = `<a href="https://stick.moe/"><img src="https://stick.moe${buttonPath}" width="88" height="31" alt="stick.moe"></a>`
+
+export function AboutContent({ onOpenLinks }) {
   return (
     <div>
       <h1 className={styles.h}>★ ABOUT ME ★</h1>
@@ -11,7 +14,6 @@ export function AboutContent() {
       <div className={styles.statBlock}>
         <b>Name:</b> Ceres<br />
         <b>Aliases:</b> Stick, Not Ender<br />
-        <b>Age:</b> 18 +1 +1 (canonically)<br />
         <b>Gender:</b> Enby!<br />
         <b>Location:</b> Lemonade!!<br />
         <b>Pronouns:</b> They/Them<br />
@@ -28,7 +30,7 @@ export function AboutContent() {
         <span className={styles.rainbow}>gaming</span>, and{' '}
         <span className={styles.rainbow}>creating fun things</span>! Check out my
         socials if you need anything! My DM&apos;s are always open, though, try not
-        to open with &quot;hey&quot; or I might think your a bot :3
+        to open with &quot;hey&quot; or I might think you're a bot :3
       </p>
 
       <h2 className={styles.h2}>★ MY INTERESTS ★</h2>
@@ -48,6 +50,10 @@ export function AboutContent() {
         <img src="https://adriansblinkiecollection.neocities.org/13.gif" alt="Glitter" />
         <img src="https://adriansblinkiecollection.neocities.org/x50.gif" alt="Sniff" />
       </div>
+      <button type="button" className={`${styles.link} ${styles.grabButton}`} onClick={onOpenLinks}>
+        <img src={buttonPath} width="88" height="31" alt="stick.moe" />
+        Grab my button! ★
+      </button>
 
       <div className={styles.marquee}>
         <div className={styles.marqueeInner}>
@@ -55,6 +61,47 @@ export function AboutContent() {
         </div>
       </div>
     </div>
+  )
+}
+
+function LinkBack() {
+  const snippet = useRef(null)
+  const [status, setStatus] = useState('')
+
+  async function copyButton() {
+    try {
+      await navigator.clipboard.writeText(buttonHTML)
+      setStatus('Copied!')
+    } catch {
+      snippet.current?.select()
+      setStatus('Ctrl/Cmd+C to copy')
+    }
+  }
+
+  return (
+    <section>
+      <h2 className={styles.h2}>★ LINK TO ME ★</h2>
+      <p className={styles.p}>Got a button wall? Grab my blinkie and link back to <b>stick.moe</b>! :3</p>
+      <div className={styles.buttonTools}>
+        <a href="https://stick.moe/" target="_blank" rel="noopener noreferrer">
+          <img src={buttonPath} width="88" height="31" alt="stick.moe" />
+        </a>
+        <a className={styles.link} href={buttonPath} download>Save GIF</a>
+        <button type="button" className={styles.link} onClick={copyButton} onBlur={() => setStatus('')} aria-live="polite">
+          {status || 'Copy HTML'}
+        </button>
+      </div>
+      <textarea
+        ref={snippet}
+        className={styles.buttonCode}
+        aria-label="HTML to link back to stick.moe"
+        readOnly
+        rows={4}
+        value={buttonHTML}
+        onFocus={event => event.target.select()}
+        onBlur={() => setStatus('')}
+      />
+    </section>
   )
 }
 
@@ -71,13 +118,14 @@ export function LinksContent() {
       <div className={styles.linkGrid}>
         <a href="mailto:notnotender@icloud.com" className={styles.link}>📧 Email</a>
         <a href="https://x.com/NotNotEnder" className={styles.link}>🐦 Twitter</a>
-        <a href="https://bsky.app/profile/stick.stick.moe" className={styles.link}>⭐ Bluesky</a>
+        <a href="https://bsky.app/profile/notnotender.stick.moe" className={styles.link}>⭐ Bluesky</a>
         <a onClick={copyDiscord} className={styles.link}>💬 Discord {copied ? '(Copied!)' : ''}</a>
         <a href="https://open.spotify.com/playlist/0I1h2IttYrIJnQsaMNihP7?si=3fc4b6c0ec4c4358" className={styles.link}>🎵 Playlist</a>
         <a href="https://steamcommunity.com/id/notnotender/" className={styles.link}>🎮 Steam</a>
         <a href="https://github.com/NotNotEnder" className={styles.link}>🧑‍💻 GitHub</a>
         <a href="https://osu.ppy.sh/users/34467005" className={styles.link}>🕹️ Osu!</a>
       </div>
+      <LinkBack />
     </div>
   )
 }

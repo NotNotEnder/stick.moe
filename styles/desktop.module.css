@@ -221,6 +221,27 @@
 
 .linkGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
+.buttonTools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.buttonTools img { display: block; }
+.buttonTools .link { flex: 1; line-height: 18px; }
+.buttonCode {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 4px;
+  border: 1px solid #808080;
+  box-shadow: inset 1px 1px #404040;
+  font: 12px/1.3 'Courier New', monospace;
+  color: #000080;
+  resize: vertical;
+  user-select: text;
+}
+
 /* classic grey 3D button */
 .link {
   display: block;
@@ -255,6 +276,12 @@
   margin-top: 6px;
 }
 .blinkies img { height: 20px; image-rendering: auto; }
+.grabButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px auto 0;
+}
 
 .marquee {
   margin-top: 12px;
@@ -285,14 +312,9 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 0;
-  line-height: 0;
-  pointer-events: auto;
-}
-.ringBanner img {
-  display: block;
-  height: 31px;
-  width: auto;
-  image-rendering: pixelated;
+  border: 0;
+  width: 200px;
+  height: 33px;
   filter: drop-shadow(1px 1px 0 rgba(0, 0, 0, 0.4));
 }
 
@@ -502,6 +524,49 @@
 .startItem:hover { background: #000080; color: #fff; }
 
 .startDivider { height: 1px; background: #808080; box-shadow: 0 1px 0 #fff; margin: 3px 2px; }
+
+/* ---------- Blog ---------- */
+.blogList { display: flex; flex-direction: column; gap: 4px; }
+
+/* one row per post: title on the left, date on the right */
+.blogItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 8px;
+  text-decoration: none;
+  color: #000;
+  background: #c0c0c0;
+  border: none;
+  box-shadow:
+    inset -1px -1px 0 #404040,
+    inset 1px 1px 0 #ffffff,
+    inset -2px -2px 0 #808080,
+    inset 2px 2px 0 #dfdfdf;
+  cursor: pointer;
+  font-size: 12px;
+  font-family: 'MS Sans Serif', Tahoma, sans-serif;
+}
+.blogItem:active {
+  box-shadow:
+    inset 1px 1px 0 #404040,
+    inset -1px -1px 0 #ffffff,
+    inset 2px 2px 0 #808080;
+}
+.blogItemTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.blogItemDate { flex: 0 0 auto; font-size: 11px; color: #000080; font-weight: bold; }
+
+.blogPostDate {
+  font-size: 11px;
+  color: #000080;
+  font-weight: bold;
+  text-align: center;
+  margin: 0 0 10px;
+}
+.blogBody { font-size: 12px; line-height: 1.5; color: #000; }
+.blogBody .h2:first-child { margin-top: 0; }
+.blogLink { color: #0000ee; text-decoration: underline; }
 
 /* ---------- Song of the Week ---------- */
 .sotw { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }

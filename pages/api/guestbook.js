@@ -99,7 +99,11 @@ function getClientIp(req) {
 export default function handler(req, res) {
   if (req.method === 'GET') {
     try {
-      const entries = db.prepare('SELECT * FROM guestbook_entries ORDER BY created_at DESC LIMIT 50').all()
+      const entries = db.prepare(`
+        SELECT id, name, message, created_at FROM guestbook_entries
+        WHERE is_approved = 1 AND is_flagged = 0
+        ORDER BY created_at DESC LIMIT 50
+      `).all()
       res.status(200).json(entries)
     } catch (error) {
       console.error('Database error:', error)
