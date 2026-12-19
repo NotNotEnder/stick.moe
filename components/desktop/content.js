@@ -135,6 +135,17 @@ export function ProjectsContent() {
     <div>
       <h1 className={styles.h}>★ PROJECTS ★</h1>
 
+      <h2 className={styles.h2}>★ flame.stick.moe ★</h2>
+      <p className={styles.p}>
+        A TikTok-style furry image board built on top of e621 with robust features.
+      </p>
+      <p className={`${styles.p} ${styles.buttonTools}`}>
+        <a href="https://flame.stick.moe" className={styles.link} target="_blank" rel="noopener noreferrer" aria-describedby="flame-warning">
+          Open flame.stick.moe
+        </a>
+        <span id="flame-warning">⚠️ This site <em>can</em> contain adult content.</span>
+      </p>
+
       <h2 className={styles.h2}>★ tik.stick.moe ★</h2>
       <p className={styles.p}>
         My TikTok embedder makes sharing videos easier. Just replace{' '}
@@ -155,6 +166,17 @@ export function ProjectsContent() {
       <p className={styles.p}>
         <a href="https://insta.stick.moe" className={styles.link} target="_blank" rel="noopener noreferrer">
           Open insta.stick.moe
+        </a>
+      </p>
+
+      <h2 className={styles.h2}>★ pussy.stick.moe ★</h2>
+      <p className={styles.p}>
+        Same idea for Twitter (formerly X) too. Replace any <b>twitter.com</b>{' '}
+        (or <b>x.com</b> ig) link with <b>pussy.stick.moe</b> to create embeds for sharing.
+      </p>
+      <p className={styles.p}>
+        <a href="https://pussy.stick.moe" className={styles.link} target="_blank" rel="noopener noreferrer">
+          Open pussy.stick.moe
         </a>
       </p>
 
